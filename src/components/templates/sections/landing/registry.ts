@@ -2,7 +2,7 @@ import type { LandingSectionDefinition } from "../types";
 import { AnnouncementSection, HeroSection, MarqueeSection } from "./opening";
 import { StatsSection, StorySection } from "./about";
 import { PopularItemsSection, SignatureDishesSection } from "./food";
-import { GallerySection, OffersSection, ReviewsSection } from "./engage";
+import { GallerySection, OffersSection } from "./engage";
 import { FaqSection, FooterSection, VisitSection } from "./visit";
 import { DividerSection } from "./divider";
 import { IntroSection } from "./intro";
@@ -43,7 +43,6 @@ export const LANDING_SECTIONS: readonly LandingSectionDefinition[] = [
     type: "gallery", label: "Photos", description: "A grid of restaurant and food photos.", group: "trust", component: GallerySection, defaultVisible: true,
     variants: [{ value: "grid", label: "Grid" }, { value: "strip", label: "Scrolling strip" }],
   },
-  { type: "reviews", label: "Google reviews", description: "The Google reviews you chose to feature.", group: "trust", component: ReviewsSection, defaultVisible: true },
   { type: "awards", label: "Awards and press", description: "Awards, guides and articles that mention you.", group: "trust", component: AwardsSection, defaultVisible: false },
   { type: "visit", label: "Hours & contact", description: "Opening hours, address, phone and social links.", group: "visit", component: VisitSection, defaultVisible: true },
   { type: "amenities", label: "Amenities", description: "Parking, Wi-Fi, accessibility and other facilities.", group: "visit", component: AmenitiesSection, defaultVisible: false },

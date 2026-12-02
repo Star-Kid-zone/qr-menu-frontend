@@ -147,3 +147,15 @@ export const EMPTY_STAFF_FORM = {
 };
 
 export const INVALID_USER_ERROR = 'Invalid user identification token.';
+
+/** Messages for the `?googleError=<reason>` the API puts on the login URL when Google sign-in fails. */
+export const GOOGLE_SIGNIN_ERRORS: Record<string, string> = {
+  cancelled: "Google sign-in was cancelled.",
+  not_configured: "Google sign-in isn't set up yet. Use your email and password for now.",
+  state_invalid: "That Google sign-in expired or was started in another browser. Please try again.",
+  email_unverified: "Google says that email address isn't verified, so we can't use it. Verify it with Google or sign in with a password.",
+  account_inactive: "This account is switched off. Please contact support.",
+  team_account: "That email belongs to a team member account. Sign in with the email and password the owner set up for you.",
+  unsupported_account: "That account can't sign in with Google. Use your email and password.",
+  failed: "We couldn't sign you in with Google. Please try again.",
+};

@@ -7,15 +7,6 @@ type SignatureDish = { name: string; description: string; price?: string; image?
 type Faq = { q: string; a: string };
 export type HoursRow = { day: string; hours: string; startTime?: string; endTime?: string };
 type StatItem = { label: string; value: string };
-export type GoogleReviewItem = {
-  id: string;
-  authorName: string;
-  authorPhotoUrl: string | null;
-  rating: number;
-  text: string | null;
-  relativePublishDescription: string | null;
-  publishTime?: string | null;
-};
 
 export type RichContent = ReturnType<typeof getRichContent>;
 
@@ -157,12 +148,6 @@ export function getRichContent(data: RawPublicSiteData, slug: string) {
     ? data.faqs.map((f) => ({ q: f.question ?? '', a: f.answer ?? '' }))
     : [];
 
-  // Google Reviews — already filtered to only the owner-featured reviews and
-  // ordered most-recent-first by the backend.
-  const googleReviews: GoogleReviewItem[] = Array.isArray(data.googleReviews)
-    ? data.googleReviews.filter((r) => r && typeof r.authorName === 'string')
-    : [];
-
   // Slogan/tagline — single source of truth is the admin-entered hero tagline; no theme fallback text.
   const slogan = heroTagline;
 
@@ -193,7 +178,6 @@ export function getRichContent(data: RawPublicSiteData, slug: string) {
     slogan,
     story,
     faqs,
-    googleReviews,
     hours,
     stats,
   };

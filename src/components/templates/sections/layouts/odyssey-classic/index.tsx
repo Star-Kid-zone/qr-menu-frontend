@@ -340,41 +340,6 @@ function Gallery({ ctx: { c, t } }: LandingSectionProps) {
   );
 }
 
-function Reviews({ ctx }: LandingSectionProps) {
-  const { c, t, p } = ctx;
-  if (c.googleReviews.length === 0) return null;
-  return (
-    <section style={{ background: ctx.sectionBg }} className="px-6 py-24">
-      <div className="mx-auto max-w-3xl">
-        <Title t={t}>Kind words</Title>
-        <ul className="mt-14 space-y-16 text-center">
-          {c.googleReviews.slice(0, 3).map((r) => (
-            <li key={r.id}>
-              {r.text ? (
-                <blockquote style={{ color: t.textPrimary }} className="text-xl italic leading-relaxed sm:text-2xl">
-                  “{r.text}”
-                </blockquote>
-              ) : null}
-              <p style={{ color: t.textSecondary, letterSpacing: "0.2em" }} className="mt-5 text-xs">
-                {r.authorName} <span aria-hidden="true" style={{ color: t.accent }}>{"★".repeat(Math.round(r.rating))}</span>
-                <span className="sr-only">{r.rating} out of 5 stars</span>
-                {r.relativePublishDescription ? `, ${r.relativePublishDescription}` : ""}
-              </p>
-            </li>
-          ))}
-        </ul>
-        {c.cta.reviewBtn && c.cta.reviewLink ? (
-          <div className="mt-14 text-center">
-            <button type="button" onClick={p.onReview} className={outline} style={{ border: `1px solid ${t.textPrimary}`, color: t.textPrimary, letterSpacing: "0.2em" }}>
-              Write a review
-            </button>
-          </div>
-        ) : null}
-      </div>
-    </section>
-  );
-}
-
 function Visit({ ctx }: LandingSectionProps) {
   const { c, t, p, img } = ctx;
   return (
@@ -512,7 +477,6 @@ export const layout: LayoutDefinition = {
     "popular-items": Popular,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

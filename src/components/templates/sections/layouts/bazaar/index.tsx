@@ -332,7 +332,7 @@ const std = standardSections({
   card,
   radius: R,
   eventsVariant: "cards",
-  titles: { team: "The stallholders", events: "Market days", reviews: "Overheard at the counter", amenities: "Good to know" },
+  titles: { team: "The stallholders", events: "Market days", amenities: "Good to know" },
 });
 
 export const layout: LayoutDefinition = {
@@ -343,7 +343,7 @@ export const layout: LayoutDefinition = {
   Frame,
   nativeOrder: [
     "intro", "announcement", "hero", "marquee", "signature-dishes", "popular-items", "curated-list", "offers", "story", "stats",
-    "events", "gallery", "reviews", "team", "awards", "visit", "amenities", "faq", "divider", "footer",
+    "events", "gallery", "team", "awards", "visit", "amenities", "faq", "divider", "footer",
   ],
   sections: {
     ...std,

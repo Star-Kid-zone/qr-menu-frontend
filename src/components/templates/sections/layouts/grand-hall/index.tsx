@@ -13,8 +13,6 @@ import {
   ActionRow,
   AmenityGrid,
   AwardList,
-  BTN,
-  buttonStyle,
   Container,
   ContactList,
   EventList,
@@ -26,7 +24,6 @@ import {
   Photo,
   SectionShell,
   SocialLinks,
-  Stars,
   TeamGrid,
   todayHoursLine,
 } from "@/components/site-system/kit/blocks";
@@ -492,49 +489,6 @@ function Gallery({ ctx: { c }, section }: LandingSectionProps) {
   );
 }
 
-function Reviews({ ctx, section }: LandingSectionProps) {
-  const { c, p } = ctx;
-  if (c.googleReviews.length === 0) return null;
-  const [first, ...rest] = c.googleReviews.slice(0, 4);
-  const id = `${section.id}-t`;
-  return (
-    <SectionShell labelledBy={id}>
-      <Container size="md" className="text-center">
-        <h2 id={id} className="sr-only">Guest reviews</h2>
-        <Flourish className="mx-auto" />
-        <figure className="mx-auto mt-10 max-w-3xl">
-          <span style={{ color: tv.accent }}><Stars rating={first.rating} size={18} /></span>
-          {first.text ? (
-            <blockquote className="mt-6" style={displayStyle("clamp(1.5rem, 1.15rem + 1.6vw, 2.4rem)", { lineHeight: 1.3 })}>
-              “{first.text}”
-            </blockquote>
-          ) : null}
-          <figcaption className="mt-6 text-sm" style={{ color: tv.muted }}>
-            {first.authorName}
-            {first.relativePublishDescription ? `, ${first.relativePublishDescription}` : ""}
-          </figcaption>
-        </figure>
-        {rest.length ? (
-          <ul className="mt-14 grid grid-cols-1 gap-6 text-left md:grid-cols-3">
-            {rest.map((r) => (
-              <li key={r.id} className="p-6" style={{ background: tv.surface, border: `1px solid ${mixv(tv.accent, "transparent", 30)}` }}>
-                <span style={{ color: tv.accent }}><Stars rating={r.rating} /></span>
-                {r.text ? <p className="mt-3 text-sm leading-relaxed" style={{ color: tv.text }}>{r.text}</p> : null}
-                <p className="mt-4 text-xs" style={{ color: tv.muted }}>{r.authorName}</p>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        {c.cta.reviewBtn && c.cta.reviewLink ? (
-          <button type="button" onClick={p.onReview} className={`${BTN} mt-12`} style={buttonStyle("outline", "0")}>
-            Write a review on Google
-          </button>
-        ) : null}
-      </Container>
-    </SectionShell>
-  );
-}
-
 function Awards({ ctx, section }: LandingSectionProps) {
   if (ctx.site.awards.length === 0) return null;
   const id = `${section.id}-t`;
@@ -666,7 +620,7 @@ export const layout: LayoutDefinition = {
   Frame,
   nativeOrder: [
     "intro", "announcement", "hero", "marquee", "stats", "story", "team", "signature-dishes", "popular-items", "curated-list",
-    "offers", "events", "gallery", "reviews", "awards", "visit", "amenities", "faq", "divider", "footer",
+    "offers", "events", "gallery", "awards", "visit", "amenities", "faq", "divider", "footer",
   ],
   sections: {
     intro: IntroSection,
@@ -679,7 +633,6 @@ export const layout: LayoutDefinition = {
     "popular-items": Popular,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

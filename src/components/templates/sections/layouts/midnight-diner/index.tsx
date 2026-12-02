@@ -293,7 +293,7 @@ const std = standardSections({
   align: "left",
   eventsVariant: "cards",
   awardsVariant: "list",
-  titles: { team: "The crew", events: "Late nights", reviews: "Regulars say", amenities: "Good to know" },
+  titles: { team: "The crew", events: "Late nights", amenities: "Good to know" },
 });
 
 export const layout: LayoutDefinition = {
@@ -304,7 +304,7 @@ export const layout: LayoutDefinition = {
   Frame,
   nativeOrder: [
     "intro", "announcement", "hero", "marquee", "signature-dishes", "popular-items", "curated-list", "offers", "story", "stats",
-    "events", "gallery", "reviews", "team", "awards", "visit", "amenities", "faq", "divider", "footer",
+    "events", "gallery", "team", "awards", "visit", "amenities", "faq", "divider", "footer",
   ],
   sections: {
     ...std,

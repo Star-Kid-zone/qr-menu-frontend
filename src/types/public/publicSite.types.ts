@@ -53,15 +53,6 @@ export type PortalResponse = {
     imageUrl?: string | null;
   }> | null;
   faqs?: Array<{ id?: string; question?: string; answer?: string }> | null;
-  googleReviews?: Array<{
-    id: string;
-    authorName: string;
-    authorPhotoUrl?: string | null;
-    rating: number;
-    text?: string | null;
-    relativePublishDescription?: string | null;
-    publishTime?: string | null;
-  }> | null;
   awards?: PublicAward[] | null;
   team?: PublicTeamMember[] | null;
   events?: PublicSiteEvent[] | null;

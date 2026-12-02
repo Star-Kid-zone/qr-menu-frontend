@@ -15,7 +15,6 @@ export * from './dietary.constants';
 export * from './http.constants';
 export * from './menu.constants';
 export * from './qrCodes.constants';
-export * from './reviews.constants';
 export * from './schedule.constants';
 export * from './site.constants';
 export * from './social.constants';

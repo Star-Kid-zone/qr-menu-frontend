@@ -50,7 +50,6 @@ const full: RawPublicSiteData = {
     { id: '2', item: "Popular Dosa", description: "Crisp", price: "6", popular: true, image_url: null, category: "Breakfast" },
   ] as unknown as RawPublicSiteData["menuItems"],
   faqs: [{ question: "Is there parking?", answer: "Yes, free parking." }],
-  googleReviews: [{ id: '1', authorName: "Asha Review", authorPhotoUrl: null, rating: 5, text: "Great food", relativePublishDescription: "a week ago" }],
   currency: { symbol: "₹" },
 };
 
@@ -82,7 +81,6 @@ const MUST_SHOW: Array<[string, string]> = [
   ["popular item", "Popular Dosa"],
   ["offer", "Lunch deal offer"],
   ["gallery photo", "g2.jpg"],
-  ["review", "Asha Review"],
   ["opening hours", "Monday"],
   ["address", "1 Main Street"],
   ["phone", "+911234567"],
@@ -120,6 +118,14 @@ describe.each(LAYOUTS.map((l, i) => [l.label, i] as const))("layout: %s", (_labe
     const out = html(i, full, doc);
     expect(out).not.toContain("Lunch deal offer");
     expect(out.indexOf('data-section-type="faq"')).toBeLessThan(out.indexOf('data-section-type="hero"'));
+  });
+
+  it("silently skips saved sections of a type no layout knows (e.g. the removed reviews)", () => {
+    const doc = { version: 1, landing: { sections: [{ id: "reviews", type: "reviews" }, { id: "hero", type: "hero" }, { id: "faq", type: "faq" }] } };
+    const out = html(i, full, doc);
+    expect(out).not.toContain('data-section-type="reviews"');
+    expect(out).toContain('data-section-type="hero"');
+    expect(out).toContain('data-section-type="faq"');
   });
 
   it("renders an empty site without crashing", () => {

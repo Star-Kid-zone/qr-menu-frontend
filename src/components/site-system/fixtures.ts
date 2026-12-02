@@ -34,7 +34,6 @@ function base(businessName: string, settings: Record<string, unknown>, menuItems
     offers: [],
     menuItems: menuItems as unknown as Menu[],
     faqs: [],
-    googleReviews: [],
     currency: { code: 'INR', symbol: '₹' },
     awards: [],
     team: [],
@@ -92,7 +91,7 @@ export const FULL_SITE: RawPublicSiteData = {
   gallery: [{ id: '1', image_url: IMG(201) }, { id: '2', image_url: IMG(202) }, { id: '3', image_url: IMG(203) }, { id: '4', image_url: IMG(204) }],
   offers: [{ id: '1', title: 'Fixture offer title', description: 'Fixture offer description', offer_value: '20%', image_url: IMG(301) }],
   faqs: [{ id: '1', question: 'Fixture question?', answer: 'Fixture answer.' }],
-  googleReviews: [{ id: '1', authorName: 'Fixture Reviewer', authorPhotoUrl: null, rating: 5, text: 'Fixture review text.', relativePublishDescription: 'a week ago' }],
+
   awards: [{ id: '1', title: 'Fixture award title', publisher: 'Fixture publisher', year: 2025, url: null, logoUrl: null }],
   team: [{ id: '1', name: 'Fixture Chef Name', role: 'Fixture head chef', bio: 'Fixture chef bio.', photoUrl: IMG(401) }],
   events: [{ id: '1', title: 'Fixture event title', description: 'Fixture event description.', startsAt: '2099-01-01T19:00:00.000Z', endsAt: null, imageUrl: null, linkUrl: null }],

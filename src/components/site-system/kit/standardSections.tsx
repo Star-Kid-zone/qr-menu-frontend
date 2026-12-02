@@ -7,8 +7,6 @@ import { useCuratedList } from "@/components/templates/sections/landing/siteCont
 import {
   AmenityGrid,
   AwardList,
-  BTN,
-  buttonStyle,
   Container,
   EventList,
   FaqList,
@@ -17,7 +15,6 @@ import {
   offerValue,
   Photo,
   SectionShell,
-  Stars,
   TeamGrid,
   type Tone,
 } from "./blocks";
@@ -45,7 +42,7 @@ export interface StandardOptions {
   Heading: ComponentType<HeadingProps>;
   /** Tone for alternating sections. */
   band?: Tone;
-  /** Card look (offers, reviews, curated list). */
+  /** Card look (offers, curated list). */
   card: CSSProperties;
   /** Button corner radius. */
   radius: string;
@@ -53,7 +50,7 @@ export interface StandardOptions {
   teamFrame?: string;
   eventsVariant?: "programme" | "cards";
   awardsVariant?: "laurels" | "list";
-  titles?: Partial<Record<"awards" | "team" | "amenities" | "events" | "faq" | "offers" | "reviews" | "stats", string>>;
+  titles?: Partial<Record<"awards" | "team" | "amenities" | "events" | "faq" | "offers" | "stats", string>>;
 }
 
 export function standardSections(o: StandardOptions) {
@@ -132,35 +129,6 @@ export function standardSections(o: StandardOptions) {
               );
             })}
           </ul>
-        </Container>
-      </SectionShell>
-    );
-  }
-
-  function Reviews({ ctx, section }: LandingSectionProps) {
-    const { c, p } = ctx;
-    if (c.googleReviews.length === 0) return null;
-    return (
-      <SectionShell tone={band} labelledBy={hid(section)}>
-        <Container>
-          <Heading id={hid(section)} title={t("reviews", "Kind words")} align={align} />
-          <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {c.googleReviews.slice(0, 6).map((r) => (
-              <li key={r.id} className="flex flex-col p-6" style={card}>
-                <span style={{ color: tv.accent }}><Stars rating={r.rating} /></span>
-                {r.text ? <blockquote className="mt-4 flex-1 leading-relaxed" style={{ color: tv.text }}>“{r.text}”</blockquote> : null}
-                <p className="mt-4 text-sm" style={{ color: tv.muted }}>
-                  {r.authorName}
-                  {r.relativePublishDescription ? `, ${r.relativePublishDescription}` : ""}
-                </p>
-              </li>
-            ))}
-          </ul>
-          {c.cta.reviewBtn && c.cta.reviewLink ? (
-            <div className={`mt-10 ${align === "center" ? "text-center" : ""}`}>
-              <button type="button" onClick={p.onReview} className={BTN} style={buttonStyle("outline", radius)}>Write a review on Google</button>
-            </div>
-          ) : null}
         </Container>
       </SectionShell>
     );
@@ -272,7 +240,6 @@ export function standardSections(o: StandardOptions) {
     marquee: Marquee,
     stats: Stats,
     offers: Offers,
-    reviews: Reviews,
     faq: Faq,
     awards: Awards,
     team: Team,

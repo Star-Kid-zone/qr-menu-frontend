@@ -9,12 +9,11 @@ import { Counter } from "@/components/site-system/kit/motion";
 import type { LayoutDefinition, LayoutFrameProps } from "../types";
 import { IntroSection } from "../../landing/intro";
 import { ART_MOTIF_MAP, ART_MOTIFS } from "../../art/motifs";
-import { StarRating } from "@/components/templates/landing/_shared/structures/sections";
 import { getSocialPlatformIcon, getSocialPlatformLabel } from "@/components/templates/core/socialPlatforms";
 
 /**
  * Café Notebook — a cosy café's notebook. Ruled paper, hand-drawn underlines,
- * taped polaroids, sticky-note offers and index-card reviews. On desktop a
+ * taped polaroids, sticky-note offers. On desktop a
  * sticky notecard (hours, address, call, pay) sits on the right while the
  * notebook scrolls on the left.
  */
@@ -456,46 +455,6 @@ function Gallery({ ctx }: LandingSectionProps) {
   );
 }
 
-function Reviews({ ctx }: LandingSectionProps) {
-  const { c, t } = ctx;
-  if (c.googleReviews.length === 0) return null;
-  return (
-    <Block>
-      <Heading ctx={ctx} sub="Kind words">
-        From our regulars
-      </Heading>
-      <ul className="grid gap-6 md:grid-cols-2">
-        {c.googleReviews.slice(0, 4).map((r, i) => (
-          <li
-            key={r.id}
-            className="relative p-5 shadow-[0_8px_18px_-12px_rgba(0,0,0,0.4)]"
-            style={{
-              background: t.surface,
-              backgroundImage: `linear-gradient(to bottom, transparent 38px, ${mix(t.accent, "transparent", 45)} 38px, ${mix(t.accent, "transparent", 45)} 39px, transparent 39px), repeating-linear-gradient(to bottom, transparent 0, transparent 23px, ${mix(t.border, "transparent", 40)} 23px, ${mix(t.border, "transparent", 40)} 24px)`,
-              transform: `rotate(${i % 2 ? 1 : -1}deg)`,
-            }}
-          >
-            <div className="flex items-center justify-between gap-3">
-              <p style={{ color: t.textPrimary }}>{r.authorName}</p>
-              <StarRating rating={r.rating} color={t.accent} />
-            </div>
-            {r.text ? (
-              <p className="mt-4 leading-6" style={{ color: t.textSecondary }}>
-                {r.text}
-              </p>
-            ) : null}
-            {r.relativePublishDescription ? (
-              <p className="mt-3 text-sm italic" style={{ color: t.textSecondary }}>
-                {r.relativePublishDescription}
-              </p>
-            ) : null}
-          </li>
-        ))}
-      </ul>
-    </Block>
-  );
-}
-
 function Visit({ ctx }: LandingSectionProps) {
   const { c, t, p } = ctx;
   // Only draw a column when it has something in it, so neither half is ever left empty.
@@ -660,7 +619,6 @@ export const layout: LayoutDefinition = {
     "popular-items": Popular,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

@@ -10,8 +10,6 @@ import {
   PiListBold,
   PiMapPinBold,
   PiPhoneBold,
-  PiStarFill,
-  PiStarBold,
   PiWhatsappLogoBold,
   PiXBold,
 } from "react-icons/pi";
@@ -107,14 +105,6 @@ function LinkButton({
     <button type="button" onClick={onClick} className={cls} style={style}>
       {inner}
     </button>
-  );
-}
-
-function Stars({ rating, color }: { rating: number; color: string }) {
-  return (
-    <span className="inline-flex" style={{ color }} aria-label={`${rating} out of 5 stars`} role="img">
-      {[1, 2, 3, 4, 5].map((i) => (i <= Math.round(rating) ? <PiStarFill key={i} aria-hidden="true" /> : <PiStarBold key={i} aria-hidden="true" />))}
-    </span>
   );
 }
 
@@ -466,50 +456,6 @@ function Gallery({ ctx }: LandingSectionProps) {
   );
 }
 
-function Reviews({ ctx }: LandingSectionProps) {
-  const { c, t, p } = ctx;
-  if (c.googleReviews.length === 0) return null;
-  return (
-    <Card ctx={ctx}>
-      <CardTitle ctx={ctx} icon={<PiStarFill />}>
-        What guests say
-      </CardTitle>
-      <ul className="space-y-3">
-        {c.googleReviews.slice(0, 4).map((r) => (
-          <li key={r.id} className="rounded-2xl p-4" style={{ background: mix(ctx.sectionBg, t.surface, 60) }}>
-            <div className="flex items-center gap-2.5">
-              <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full text-sm font-bold" style={{ background: t.accent, color: t.accentText }}>
-                {r.authorName.charAt(0)}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold" style={{ color: t.textPrimary }}>
-                  {r.authorName}
-                </span>
-                {r.relativePublishDescription ? (
-                  <span className="block text-xs" style={{ color: t.textSecondary }}>
-                    {r.relativePublishDescription}
-                  </span>
-                ) : null}
-              </span>
-              <Stars rating={r.rating} color={t.accent} />
-            </div>
-            {r.text ? (
-              <p className="mt-2 text-sm leading-relaxed" style={{ color: t.textSecondary }}>
-                {r.text}
-              </p>
-            ) : null}
-          </li>
-        ))}
-      </ul>
-      {c.cta.reviewBtn && c.cta.reviewLink ? (
-        <button type="button" onClick={p.onReview} className="mt-3 w-full rounded-xl border py-2.5 text-sm font-semibold" style={{ borderColor: t.accent, color: t.accent }}>
-          Write a review
-        </button>
-      ) : null}
-    </Card>
-  );
-}
-
 function Visit({ ctx }: LandingSectionProps) {
   const { c, t } = ctx;
   const today = new Date().toLocaleDateString("en-US", { weekday: "long" });
@@ -644,7 +590,6 @@ export const layout: LayoutDefinition = {
     "popular-items": PopularItems,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

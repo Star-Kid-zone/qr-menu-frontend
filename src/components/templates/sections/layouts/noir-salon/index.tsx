@@ -11,8 +11,6 @@ import {
   ActionRow,
   AmenityGrid,
   AwardList,
-  BTN,
-  buttonStyle,
   Container,
   ContactList,
   EventList,
@@ -23,7 +21,6 @@ import {
   offerValue,
   SectionShell,
   SocialLinks,
-  Stars,
   TeamGrid,
   todayHoursLine,
 } from "@/components/site-system/kit/blocks";
@@ -495,50 +492,6 @@ function Gallery({ ctx: { c }, section }: LandingSectionProps) {
   );
 }
 
-/** One review at a time, large; arrows to move through them. */
-function Reviews({ ctx, section }: LandingSectionProps) {
-  const { c, p } = ctx;
-  const [i, setI] = useState(0);
-  const reviews = c.googleReviews.slice(0, 8);
-  if (reviews.length === 0) return null;
-  const id = `${section.id}-t`;
-  const r = reviews[i % reviews.length];
-  const go = (d: number) => setI((n) => (n + d + reviews.length) % reviews.length);
-  return (
-    <SectionShell labelledBy={id} pad="lg">
-      <Container size="md" className="text-center">
-        <h2 id={id} className="text-sm" style={{ color: tv.accent }}>What guests say</h2>
-        <figure key={r.id} className="sk-fade mt-8" style={{ ["--sk-d" as string]: "500ms" } as CSSProperties} aria-live="polite">
-          {r.text ? <blockquote style={displayStyle("clamp(1.6rem, 1.2rem + 1.8vw, 2.75rem)", { lineHeight: 1.25 })}>“{r.text}”</blockquote> : null}
-          <figcaption className="mt-8 flex flex-col items-center gap-2 text-sm" style={{ color: tv.muted }}>
-            <span style={{ color: tv.accent }}><Stars rating={r.rating} /></span>
-            <span>
-              {r.authorName}
-              {r.relativePublishDescription ? `, ${r.relativePublishDescription}` : ""}
-            </span>
-          </figcaption>
-        </figure>
-        {reviews.length > 1 ? (
-          <div className="mt-10 flex items-center justify-center gap-4 text-sm" style={{ color: tv.muted }}>
-            <button type="button" onClick={() => go(-1)} aria-label="Previous review" className="grid size-11 place-items-center rounded-full focus-visible:outline-2" style={{ border: `1px solid ${mixv(tv.border, "transparent", 40)}`, color: tv.text, ...focusRing }}>
-              <SiteIcon name="arrow-right" size={18} style={{ transform: "rotate(180deg)" }} />
-            </button>
-            <span className="tabular-nums">{(i % reviews.length) + 1} of {reviews.length}</span>
-            <button type="button" onClick={() => go(1)} aria-label="Next review" className="grid size-11 place-items-center rounded-full focus-visible:outline-2" style={{ border: `1px solid ${mixv(tv.border, "transparent", 40)}`, color: tv.text, ...focusRing }}>
-              <SiteIcon name="arrow-right" size={18} />
-            </button>
-          </div>
-        ) : null}
-        {c.cta.reviewBtn && c.cta.reviewLink ? (
-          <button type="button" onClick={p.onReview} className={`${BTN} mt-10`} style={buttonStyle("quiet")}>
-            Write a review on Google
-          </button>
-        ) : null}
-      </Container>
-    </SectionShell>
-  );
-}
-
 function Awards({ ctx, section }: LandingSectionProps) {
   if (ctx.site.awards.length === 0) return null;
   const id = `${section.id}-t`;
@@ -681,7 +634,7 @@ export const layout: LayoutDefinition = {
   Frame,
   nativeOrder: [
     "intro", "hero", "announcement", "marquee", "story", "signature-dishes", "stats", "popular-items", "curated-list", "offers",
-    "events", "gallery", "reviews", "team", "awards", "visit", "amenities", "faq", "divider", "footer",
+    "events", "gallery", "team", "awards", "visit", "amenities", "faq", "divider", "footer",
   ],
   sections: {
     intro: IntroSection,
@@ -694,7 +647,6 @@ export const layout: LayoutDefinition = {
     "popular-items": Popular,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

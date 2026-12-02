@@ -27,15 +27,6 @@ export type RawPublicSiteData = {
   }>;
   menuItems: Menu[];
   faqs?: Array<{ id?: string; question?: string; answer?: string }>;
-  googleReviews?: Array<{
-    id: string;
-    authorName: string;
-    authorPhotoUrl: string | null;
-    rating: number;
-    text: string | null;
-    relativePublishDescription: string | null;
-    publishTime?: string | null;
-  }>;
   currency?: { code?: string; symbol?: string } | null;
   workspace_gallery?: Array<{
     id?: string;

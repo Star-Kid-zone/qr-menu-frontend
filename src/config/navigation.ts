@@ -33,7 +33,7 @@ export const ADMIN_NAV: NavGroup[] = [
       { label: "Menu", href: routes.admin.listMenu, icon: PiForkKnife, unit: "menu", match: ["/admin/addmenu", "/admin/editmenu"] },
       { label: "Website", href: routes.admin.listBusiness, icon: PiStorefront, unit: "workspace" },
       { label: "QR menu", href: routes.admin.qrMenu, icon: PiQrCode, anyOf: ["qr-assets", "workspace"] },
-      { label: "Reviews", href: routes.admin.listReview, icon: PiStar, unit: "reviews", match: ["/admin/addreview"] },
+      { label: "Reviews", href: routes.admin.addReview, icon: PiStar, unit: "reviews" },
       { label: "Social posts", href: routes.admin.socialMedia, icon: PiShareNetwork, unit: "marketing" },
     ],
   },

@@ -4,7 +4,6 @@ import Image from "@/components/ui/Image";
 import { useId, useState } from "react";
 import { IntroSection } from "../../landing/intro";
 import { ART_MOTIF_MAP, ART_MOTIFS } from "../../art/motifs";
-import { StarRating } from "@/components/templates/landing/_shared/structures/sections";
 import type { LandingSectionContext, LandingSectionProps } from "../../types";
 import { SITE_CONTENT_SECTIONS } from "../../landing/siteContent";
 import { FooterV2 } from "@/components/site-system/kit/FooterV2";
@@ -481,55 +480,6 @@ function Gallery({ ctx: { c, t }, section }: LandingSectionProps) {
   );
 }
 
-function Reviews({ ctx: { c, t, p } }: LandingSectionProps) {
-  if (c.googleReviews.length === 0) return null;
-  const [first, ...rest] = c.googleReviews.slice(0, 4);
-  return (
-    <section style={{ background: t.sectionBg ?? t.surface }} className="py-20">
-      <div className={`${wrap} max-w-4xl text-center`}>
-        <svg aria-hidden="true" viewBox="0 0 40 30" className="mx-auto h-8 w-10" style={{ color: t.accent }}>
-          <path fill="currentColor" d="M0 30V17C0 7 6 1 16 0v6c-5 1-8 4-8 9h8v15H0Zm24 0V17C24 7 30 1 40 0v6c-5 1-8 4-8 9h8v15H24Z" />
-        </svg>
-        <blockquote className="mt-6">
-          <p style={{ color: t.textPrimary }} className="text-2xl italic leading-relaxed sm:text-3xl">
-            {first.text}
-          </p>
-          <footer className="mt-5 flex flex-col items-center gap-1">
-            <StarRating rating={first.rating} color={t.accent} />
-            <cite style={{ ...smallCaps, color: t.textSecondary }} className="text-sm not-italic">
-              {first.authorName}
-              {first.relativePublishDescription ? `, ${first.relativePublishDescription}` : ""}
-            </cite>
-          </footer>
-        </blockquote>
-        {rest.length ? (
-          <ul className="mt-14 flex flex-col gap-8 text-left md:flex-row md:justify-center">
-            {rest.map((r) => (
-              <li key={r.id} style={{ borderColor: t.border }} className="border-t pt-5 md:w-72">
-                <StarRating rating={r.rating} color={t.accent} />
-                {r.text ? (
-                  <p style={{ color: t.textSecondary }} className="mt-2 italic">
-                    “{r.text}”
-                  </p>
-                ) : null}
-                <p style={{ ...smallCaps, color: t.textPrimary }} className="mt-3 text-sm">
-                  {r.authorName}
-                  {r.relativePublishDescription ? <span style={{ color: t.textSecondary }}> · {r.relativePublishDescription}</span> : null}
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        {c.cta.reviewBtn && c.cta.reviewLink ? (
-          <button type="button" onClick={p.onReview} style={{ ...smallCaps, color: t.accent, borderColor: t.accent }} className="mt-12 border px-6 py-2.5 text-sm">
-            Write a review on Google
-          </button>
-        ) : null}
-      </div>
-    </section>
-  );
-}
-
 function Visit({ ctx: { c, t, p } }: LandingSectionProps) {
   const hasContact = c.address || c.phone || c.email || c.whatsapp || c.social.length > 0;
   if (c.hours.length === 0 && !hasContact) return null;
@@ -684,7 +634,6 @@ export const layout: LayoutDefinition = {
     "popular-items": PopularItems,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

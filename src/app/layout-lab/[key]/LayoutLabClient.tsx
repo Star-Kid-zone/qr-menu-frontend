@@ -99,11 +99,6 @@ const SAMPLE: RawPublicSiteData = {
     { question: "Is there parking?", answer: "Free valet parking from 7pm, street parking at lunch." },
     { question: "Do you have vegetarian options?", answer: "Around half our menu is vegetarian, and pasta can be made vegan." },
   ],
-  googleReviews: [
-    { id: '1', authorName: "Ananya R.", authorPhotoUrl: null, rating: 5, text: "Best fresh pasta in the city. The ragù tastes like a Sunday at home.", relativePublishDescription: "2 weeks ago" },
-    { id: '2', authorName: "Marco D.", authorPhotoUrl: null, rating: 5, text: "Proper wood-fired pizza and lovely staff. We'll be back.", relativePublishDescription: "a month ago" },
-    { id: '3', authorName: "Priya S.", authorPhotoUrl: null, rating: 4, text: "Cozy room, generous portions, great tiramisù.", relativePublishDescription: "3 months ago" },
-  ],
   currency: { symbol: "₹" },
   awards: [
     { id: "1", title: "Best Italian restaurant", publisher: "Times Food Guide", year: 2025, url: null, logoUrl: null },

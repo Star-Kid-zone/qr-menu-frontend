@@ -28,7 +28,6 @@ import { OffersTab } from "./tabs/OffersTab";
 import { GalleryTab } from "./tabs/GalleryTab";
 import { ContentTab } from "./tabs/ContentTab";
 import { FaqsTab } from "./tabs/FaqsTab";
-import { ReviewsTab } from "./tabs/ReviewsTab";
 
 function BusinessHubPageContent() {
   const {
@@ -40,7 +39,6 @@ function BusinessHubPageContent() {
     workspaceGallery,
     workspaceOffers,
     workspaceFaqs,
-    workspaceGoogleReviews,
     contentDraft,
     setContentDraft,
     savedContentDraft,
@@ -245,13 +243,6 @@ function BusinessHubPageContent() {
             listFaqsRef={listFaqsRef}
             workspaceFaqs={workspaceFaqs}
             onRefreshData={fetchWorkspaceData}
-          />
-        );
-      case "reviews":
-        return (
-          <ReviewsTab
-            workspaceGoogleReviews={workspaceGoogleReviews}
-            onRefreshGoogleReviews={fetchWorkspaceData}
           />
         );
       default:

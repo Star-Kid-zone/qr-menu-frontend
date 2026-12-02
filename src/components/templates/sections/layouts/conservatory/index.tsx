@@ -360,7 +360,7 @@ const std = standardSections({
   card,
   radius: "999px",
   teamFrame: "organic",
-  titles: { team: "Who grows and cooks", amenities: "Good to know", events: "In season", reviews: "Kind words", awards: "Awards and press" },
+  titles: { team: "Who grows and cooks", amenities: "Good to know", events: "In season", awards: "Awards and press" },
 });
 
 export const layout: LayoutDefinition = {
@@ -371,7 +371,7 @@ export const layout: LayoutDefinition = {
   Frame,
   nativeOrder: [
     "intro", "hero", "announcement", "marquee", "story", "signature-dishes", "popular-items", "curated-list", "stats", "offers",
-    "events", "gallery", "team", "reviews", "awards", "visit", "amenities", "faq", "divider", "footer",
+    "events", "gallery", "team", "awards", "visit", "amenities", "faq", "divider", "footer",
   ],
   sections: {
     ...std,

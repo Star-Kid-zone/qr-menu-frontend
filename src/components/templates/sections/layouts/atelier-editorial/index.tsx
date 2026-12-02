@@ -11,8 +11,6 @@ import {
   ActionRow,
   AmenityGrid,
   AwardList,
-  BTN,
-  buttonStyle,
   ContactList,
   EventList,
   HoursList,
@@ -22,7 +20,6 @@ import {
   Photo,
   SectionShell,
   SocialLinks,
-  Stars,
   TeamGrid,
   todayHoursLine,
 } from "@/components/site-system/kit/blocks";
@@ -473,38 +470,6 @@ function Gallery({ ctx: { c }, section }: LandingSectionProps) {
   );
 }
 
-/** Reviews as letters: quotes set in columns. */
-function Reviews({ ctx, section }: LandingSectionProps) {
-  const { c, p } = ctx;
-  if (c.googleReviews.length === 0) return null;
-  const id = `${section.id}-t`;
-  return (
-    <SectionShell labelledBy={id}>
-      <Page>
-        <Opener id={id} title="Letters from guests">
-          {c.cta.reviewBtn && c.cta.reviewLink ? (
-            <button type="button" onClick={p.onReview} className={`${BTN} !px-0`} style={buttonStyle("quiet")}>
-              Write a review on Google
-            </button>
-          ) : null}
-        </Opener>
-        <div className="mt-10 gap-10 sm:columns-2 lg:columns-3">
-          {c.googleReviews.slice(0, 6).map((r) => (
-            <figure key={r.id} className="mb-10 break-inside-avoid">
-              <span style={{ color: tv.accent }}><Stars rating={r.rating} /></span>
-              {r.text ? <blockquote className="mt-3" style={displayStyle("1.3rem", { lineHeight: 1.4 })}>“{r.text}”</blockquote> : null}
-              <figcaption className="mt-3 text-sm" style={{ color: tv.muted }}>
-                {r.authorName}
-                {r.relativePublishDescription ? `, ${r.relativePublishDescription}` : ""}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </Page>
-    </SectionShell>
-  );
-}
-
 function Awards({ ctx, section }: LandingSectionProps) {
   if (ctx.site.awards.length === 0) return null;
   const id = `${section.id}-t`;
@@ -634,7 +599,7 @@ export const layout: LayoutDefinition = {
   Frame,
   nativeOrder: [
     "intro", "announcement", "hero", "marquee", "story", "signature-dishes", "popular-items", "curated-list", "stats", "gallery",
-    "team", "events", "offers", "reviews", "awards", "visit", "amenities", "faq", "divider", "footer",
+    "team", "events", "offers", "awards", "visit", "amenities", "faq", "divider", "footer",
   ],
   sections: {
     intro: IntroSection,
@@ -647,7 +612,6 @@ export const layout: LayoutDefinition = {
     "popular-items": Popular,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

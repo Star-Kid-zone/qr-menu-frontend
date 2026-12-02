@@ -13,7 +13,7 @@ describe('admin navigation', () => {
   it('highlights exactly one item for every admin page, including sub-pages', () => {
     const pages = [
       '/admin/home', '/admin/listmenu', '/admin/addmenu', '/admin/editmenu/312', '/admin/listbusiness',
-      '/admin/qr-menu', '/admin/listreview', '/admin/addreview', '/admin/social-media', '/admin/schedule',
+      '/admin/qr-menu', '/admin/addreview', '/admin/social-media', '/admin/schedule',
       '/admin/checklists', '/admin/staff', '/admin/settings',
     ];
     for (const path of pages) {

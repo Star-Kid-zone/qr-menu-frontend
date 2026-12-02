@@ -15,7 +15,6 @@ export const routes = {
     qrMenu: "/admin/qr-menu",
     listMenu: "/admin/listmenu",
     addMenu: "/admin/addmenu",
-    listReview: "/admin/listreview",
     addReview: "/admin/addreview",
 
 

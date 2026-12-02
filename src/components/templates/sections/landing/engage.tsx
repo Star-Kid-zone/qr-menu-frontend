@@ -2,7 +2,6 @@
 
 import Image from "@/components/ui/Image";
 import { FadeIn, StaggerGroup, StaggerItem } from "@/components/templates/landing/_shared/animations";
-import { GoogleReviewsSection } from "@/components/templates/landing/_shared/structures/sections";
 import type { LandingSectionProps } from "../types";
 
 export function OffersSection({ ctx: { c, t, sectionBg } }: LandingSectionProps) {
@@ -119,8 +118,4 @@ export function GallerySection({ ctx: { c, t, sectionBg }, section }: LandingSec
       </div>
     </section>
   );
-}
-
-export function ReviewsSection({ ctx: { c, t } }: LandingSectionProps) {
-  return <GoogleReviewsSection c={c} t={t} />;
 }

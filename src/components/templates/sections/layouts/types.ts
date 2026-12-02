@@ -17,7 +17,6 @@ export const LANDING_SECTION_TYPES = [
   "popular-items",
   "offers",
   "gallery",
-  "reviews",
   "visit",
   "faq",
   "divider",
@@ -41,7 +40,7 @@ export interface LayoutNavItem {
 
 export interface LayoutFrameProps {
   ctx: LandingSectionContext;
-  /** Links to the visible sections worth navigating to (story, menu, gallery, reviews, visit, faq). */
+  /** Links to the visible sections worth navigating to (story, menu, gallery, visit, faq). */
   nav: LayoutNavItem[];
   /** The page's sections, already in the owner's order with hidden/out-of-date ones removed. */
   children: ReactNode;

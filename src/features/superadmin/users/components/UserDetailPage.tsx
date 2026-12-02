@@ -61,8 +61,6 @@ export function UserDetailPage({ id }: UserDetailPageProps) {
     setRange,
     activeTab,
     setActiveTab,
-    feedbackSubTab,
-    setFeedbackSubTab,
     loading,
     loadingAnalytics,
     error,
@@ -437,11 +435,7 @@ export function UserDetailPage({ id }: UserDetailPageProps) {
         {activeTab === 'content' && <div className="mt-8"><UserOffersTab detail={detail} /></div>}
 
         {activeTab === 'content' && (
-          <div className="mt-8"><UserFeedbackTab
-            detail={detail}
-            feedbackSubTab={feedbackSubTab}
-            setFeedbackSubTab={setFeedbackSubTab}
-          /></div>
+          <div className="mt-8"><UserFeedbackTab detail={detail} /></div>
         )}
 
         {activeTab === 'links' && (

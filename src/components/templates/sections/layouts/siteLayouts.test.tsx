@@ -63,7 +63,6 @@ const MUST_SHOW: Array<[string, string]> = [
   ["curated item size", "Full"],
   ["offer", "Fixture offer title"],
   ["gallery photo", "photo-204.jpg"],
-  ["review", "Fixture Reviewer"],
   ["award", "Fixture award title"],
   ["award publisher", "Fixture publisher"],
   ["team member", "Fixture Chef Name"],
@@ -88,8 +87,8 @@ const MUST_SHOW: Array<[string, string]> = [
 describe.each(SYSTEM.map((l) => [l.label, l.key] as const))("site-system layout: %s", (_label, key) => {
   const layout = SYSTEM.find((l) => l.key === key)!;
 
-  it("implements all 20 section types", () => {
-    expect(LANDING_SECTION_TYPES).toHaveLength(20);
+  it("implements all 19 section types", () => {
+    expect(LANDING_SECTION_TYPES).toHaveLength(19);
     for (const type of LANDING_SECTION_TYPES) expect(typeof layout.sections[type]).toBe("function");
   });
 

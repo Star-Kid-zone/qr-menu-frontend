@@ -306,23 +306,6 @@ export interface GooglePlaceResult {
   reviewLink: string;
 }
 
-export interface GoogleReviewRecord {
-  id: string;
-  workspaceId: string;
-  googleReviewId: string;
-  authorName: string;
-  authorPhotoUrl: string | null;
-  rating: number;
-  text: string | null;
-  relativePublishDescription: string | null;
-  publishTime: string | null;
-  createdAt: string;
-  isFeatured: boolean;
-  replyText?: string | null;
-  replyTime?: string | null;
-  isAutoReplied?: boolean;
-}
-
 export interface WorkspacePaymentConfig {
   type: string;
   link: string | null;

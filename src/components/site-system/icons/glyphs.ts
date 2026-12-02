@@ -183,7 +183,6 @@ const GLYPH_ALIASES: Readonly<Record<string, string>> = {
   email: 'mail',
   offers: 'tag',
   gallery: 'image',
-  reviews: 'star',
   faq: 'question',
   events: 'calendar',
   awards: 'medal',

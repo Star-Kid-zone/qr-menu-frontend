@@ -25,7 +25,6 @@ const NAV_LABELS: Partial<Record<string, string>> = {
   offers: "Offers",
   events: "Events",
   gallery: "Gallery",
-  reviews: "Reviews",
   visit: "Visit",
   faq: "FAQ",
 };

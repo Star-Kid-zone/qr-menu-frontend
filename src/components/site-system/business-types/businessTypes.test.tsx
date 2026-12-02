@@ -171,7 +171,6 @@ describe("fixtures", () => {
     expect(FULL_SITE.gallery.length).toBeGreaterThanOrEqual(4);
     expect(FULL_SITE.offers.length).toBeGreaterThan(0);
     expect(FULL_SITE.faqs?.length).toBeGreaterThan(0);
-    expect(FULL_SITE.googleReviews?.length).toBeGreaterThan(0);
     expect((FULL_SITE.settings.amenities as unknown[]).length).toBeGreaterThan(0);
   });
 });

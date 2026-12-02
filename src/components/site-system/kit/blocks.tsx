@@ -121,19 +121,6 @@ export function Photo({
   );
 }
 
-export function Stars({ rating, size = 14 }: { rating: number; size?: number }) {
-  const r = Math.max(0, Math.min(5, Math.round(rating)));
-  return (
-    <span className="inline-flex gap-0.5" role="img" aria-label={`${r} out of 5 stars`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <svg key={i} aria-hidden viewBox="0 0 20 20" width={size} height={size} fill={i <= r ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.2">
-          <path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8l-5.1 2.6 1-5.6-4.1-4 5.7-.8z" />
-        </svg>
-      ))}
-    </span>
-  );
-}
-
 /* ───────────────────────── actions ───────────────────────── */
 
 export type ButtonVariant = "solid" | "outline" | "quiet" | "on-photo" | "on-photo-outline";

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { PermissionUnit } from '@/constants/permissions';
 import type { WorkspaceBusiness, WorkspaceSetting, WorkspaceSettingsFormValues } from '@/types/admin/workspace/workspace.types';
 import type { BannerAnnouncementValues } from '@/types/admin/workspace/BannerAnnouncementForm.types';
-import type { GoogleReviewRecord, WorkspaceBusinessProfile, WorkspaceFaq, WorkspaceGalleryItem, WorkspaceOfferItem, WorkspacePaymentConfig, WorkspaceReviewConfig } from '@/services/workspace.service';
+import type { WorkspaceBusinessProfile, WorkspaceFaq, WorkspaceGalleryItem, WorkspaceOfferItem, WorkspacePaymentConfig, WorkspaceReviewConfig } from '@/services/workspace.service';
 import type { BusinessSchemaValues } from './components/BusinessForm';
 
 export type WorkspaceTabId =
@@ -13,8 +13,7 @@ export type WorkspaceTabId =
   | 'offers'
   | 'gallery'
   | 'content'
-  | 'faqs'
-  | 'reviews';
+  | 'faqs';
 
 export interface WorkspaceTabConfig {
   id: WorkspaceTabId;
@@ -49,7 +48,6 @@ export interface SitePreviewInputs {
   workspaceGallery: WorkspaceGalleryItem[];
   workspaceOffers: WorkspaceOfferItem[];
   workspaceFaqs: WorkspaceFaq[];
-  workspaceGoogleReviews: GoogleReviewRecord[];
   workspacePayment: WorkspacePaymentConfig | null;
   workspaceReview: WorkspaceReviewConfig | null;
   workspaceMenuItems: Array<Record<string, unknown>>;

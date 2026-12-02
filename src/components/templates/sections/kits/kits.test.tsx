@@ -46,7 +46,7 @@ describe.each(RESTAURANT_KITS.map((k) => [k.label, k] as const))("kit: %s", (_la
   it("never hides a content section (owners' content shows in every look) and includes every one", () => {
     expect(kit.sections.filter((x) => x.hidden)).toEqual([]);
     const types = new Set(kit.sections.map((x) => x.type));
-    for (const t of ["announcement", "hero", "marquee", "stats", "story", "signature-dishes", "popular-items", "offers", "gallery", "reviews", "visit", "faq", "footer"]) {
+    for (const t of ["announcement", "hero", "marquee", "stats", "story", "signature-dishes", "popular-items", "offers", "gallery", "visit", "faq", "footer"]) {
       expect(types.has(t)).toBe(true);
     }
   });

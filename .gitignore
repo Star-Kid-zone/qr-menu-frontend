@@ -45,5 +45,8 @@ next-env.d.ts
 # .agents/
 # .claude/
 
+# Playwright MCP output (screenshots, console logs, snapshots)
+/.playwright-mcp/
+
 # Optional separate build folders (NEXT_DIST_DIR)
 /.next-*/

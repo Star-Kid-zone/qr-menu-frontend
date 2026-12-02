@@ -27,6 +27,7 @@ import { REGISTER_DEFAULT_VALUES } from "@/constants/auth.constants";
 import type { RegisterResult } from "@/types";
 import { useAuthPreview } from "../context/AuthPreviewContext";
 import { maskEmail, slugPreview } from "../lib/authFormat";
+import { GoogleSignInButton, OrDivider } from "./GoogleSignInButton";
 
 type Step = "register" | "otp" | "done";
 
@@ -306,7 +307,8 @@ export function RegisterForm() {
 
           {noticeBox}
 
-          {/* "Continue with Google" goes here, followed by an "or" divider, once Google sign-in exists. */}
+          <GoogleSignInButton label="Sign up with Google" />
+          <OrDivider />
 
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
             <FormField

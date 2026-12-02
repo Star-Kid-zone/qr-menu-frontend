@@ -19,7 +19,8 @@ import { getApiErrorMessage } from "@/utils/errors";
 import { getLandingRoute } from "@/config/landing";
 import { HTTP_STATUS } from "@/constants";
 import { APP_NAME } from "@/constants/app.constants";
-import { LOGIN_DEFAULT_VALUES } from "@/constants/auth.constants";
+import { GOOGLE_SIGNIN_ERRORS, LOGIN_DEFAULT_VALUES } from "@/constants/auth.constants";
+import { GoogleSignInButton, OrDivider } from "./GoogleSignInButton";
 
 const REASON_NOTICES: Record<string, { tone: "warning" | "info" | "success"; text: string }> = {
   session_expired: { tone: "warning", text: "You were signed out. Sign in again to continue." },
@@ -31,6 +32,7 @@ export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const reason = searchParams?.get("reason");
+  const googleError = searchParams?.get("googleError");
   const [formError, setFormError] = useState<string | null>(null);
   const [dismissedReason, setDismissedReason] = useState(false);
   const [isRedirecting, setIsRedirecting] = useState(false);
@@ -72,9 +74,13 @@ export function LoginForm() {
     }
   };
 
+  const googleNotice = googleError ? { tone: "error" as const, text: GOOGLE_SIGNIN_ERRORS[googleError] ?? GOOGLE_SIGNIN_ERRORS.failed } : null;
+
   const activeNotice = formError
     ? { tone: "error" as const, text: formError }
-    : !dismissedReason && reason
+    : !dismissedReason && googleNotice
+      ? googleNotice
+      : !dismissedReason && reason
       ? REASON_NOTICES[reason] ?? null
       : null;
 
@@ -89,7 +95,8 @@ export function LoginForm() {
         {activeNotice && <Notice tone={activeNotice.tone}>{activeNotice.text}</Notice>}
       </div>
 
-      {/* "Continue with Google" goes here, followed by an "or" divider, once Google sign-in exists. */}
+      <GoogleSignInButton />
+      <OrDivider />
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate aria-busy={isBusy} className="space-y-4">
         <FormField label="Email" htmlFor="identifier" error={errors.identifier?.message}>

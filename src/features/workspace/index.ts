@@ -3,7 +3,6 @@ export * from './components/BannerAnnouncementForm';
 export * from './components/LandingPreviewRenderer';
 export * from './components/ListFaqs';
 export * from './components/ListGallery';
-export * from './components/ListGoogleReviews';
 export * from './components/ListOffers';
 export * from './components/MenuPreviewRenderer';
 export * from './components/PhonePreview';

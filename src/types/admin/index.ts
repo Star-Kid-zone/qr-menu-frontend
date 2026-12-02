@@ -4,7 +4,5 @@ export * from './staff';
 export * from './analytics';
 export * from './checklists';
 export * from './social';
-export * from './google';
 export * from './site';
 export * from './qrCodes';
-export * from './reviews';

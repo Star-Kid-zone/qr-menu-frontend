@@ -22,12 +22,10 @@ import type {
   WorkspaceOfferItem,
   WorkspacePaymentConfig,
   WorkspaceReviewConfig,
-  GoogleReviewRecord,
   WorkspaceData,
 } from "@/services/workspace.service";
 import type { Currency, Menu } from "@/types";
 import { usePermissions } from "@/hooks/usePermissions";
-import { getStoredPermissions } from "@/utils/storage";
 import type {
   ListOffersHandle,
   ListGalleryHandle,
@@ -54,7 +52,6 @@ export function useBusinessHubState() {
   const visibleTabs = TABS.filter((tab) =>
     tab.unit === "workspace" ? canViewWebsite : hasPermission(tab.unit)
   );
-  const canViewReviews = hasPermission("reviews");
 
   useEffect(() => {
     if (requestedTab === "overview") {
@@ -74,7 +71,6 @@ export function useBusinessHubState() {
   const [workspaceGallery, setWorkspaceGallery] = useState<WorkspaceGalleryItem[]>([]);
   const [workspaceOffers, setWorkspaceOffers] = useState<WorkspaceOfferItem[]>([]);
   const [workspaceFaqs, setWorkspaceFaqs] = useState<WorkspaceFaq[]>([]);
-  const [workspaceGoogleReviews, setWorkspaceGoogleReviews] = useState<GoogleReviewRecord[]>([]);
   const [workspacePayment, setWorkspacePayment] = useState<WorkspacePaymentConfig | null>(null);
   const [workspaceReview, setWorkspaceReview] = useState<WorkspaceReviewConfig | null>(null);
   const [workspaceMenuItems, setWorkspaceMenuItems] = useState<Array<Record<string, unknown>>>([]);
@@ -270,17 +266,6 @@ export function useBusinessHubState() {
       .catch(handleWorkspaceLoadError)
       .finally(() => setRefreshing(false));
   }, [applyWorkspaceData, handleWorkspaceLoadError]);
-
-  useEffect(() => {
-    // Read stored permissions at call time: the first effect can run before
-    // the hook has picked up the real permissions after hydration.
-    const stored = getStoredPermissions();
-    if (!canViewReviews || (stored && !stored.includes("reviews"))) return;
-    workspaceService
-      .getGoogleReviews()
-      .then((response) => setWorkspaceGoogleReviews(response.data.reviews || []))
-      .catch((fetchError: unknown) => console.error("Error fetching Google reviews:", fetchError));
-  }, [canViewReviews]);
 
   // Leaving a tab drops its unsaved edit state (adjusted during render when the tab changes).
   const [resetForTab, setResetForTab] = useState(activeTab);
@@ -531,7 +516,6 @@ export function useBusinessHubState() {
       workspaceGallery,
       workspaceOffers,
       workspaceFaqs,
-      workspaceGoogleReviews,
       workspacePayment,
       workspaceReview,
       workspaceMenuItems,
@@ -554,7 +538,6 @@ export function useBusinessHubState() {
     workspaceGallery,
     workspaceOffers,
     workspaceFaqs,
-    workspaceGoogleReviews,
     workspacePayment,
     workspaceReview,
     workspaceMenuItems,

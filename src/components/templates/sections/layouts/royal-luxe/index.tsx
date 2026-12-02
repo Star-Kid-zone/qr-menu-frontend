@@ -61,18 +61,6 @@ function Framed({ src, alt, t, className = "", sizes = "(min-width: 1024px) 40vw
   );
 }
 
-function Stars({ rating, color }: { rating: number; color: string }) {
-  return (
-    <span className="inline-flex gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <svg key={i} aria-hidden="true" viewBox="0 0 20 20" width="14" height="14" fill={i <= Math.round(rating) ? color : "none"} stroke={color} strokeWidth="1.2">
-          <path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8l-5.1 2.6 1-5.6-4.1-4 5.7-.8z" />
-        </svg>
-      ))}
-    </span>
-  );
-}
-
 const btnBase =
   "inline-flex items-center justify-center px-6 py-3 text-sm font-semibold tracking-wide transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2";
 
@@ -104,21 +92,13 @@ const Wrap = ({ children, className = "" }: { children: ReactNode; className?: s
 function Frame({ ctx, nav, children }: LayoutFrameProps) {
   const { c, t } = ctx;
   const [open, setOpen] = useState(false);
-  const rated = c.googleReviews.length ? c.googleReviews.reduce((s, r) => s + r.rating, 0) / c.googleReviews.length : 0;
   return (
     <>
       {/* Text colour on page colour, inverted: always readable whatever the theme. */}
       <div style={{ background: t.textPrimary, color: t.bg }} className="text-xs">
         <Wrap className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2">
           <span className="flex items-center gap-2">
-            {rated ? (
-              <>
-                <Stars rating={rated} color={t.bg} />
-                <span>{rated.toFixed(1)} on Google</span>
-              </>
-            ) : (
-              <span>{c.address || c.businessName}</span>
-            )}
+            <span>{c.address || c.businessName}</span>
           </span>
           <span className="flex flex-wrap items-center gap-x-5 gap-y-1">
             {c.phone ? <a href={`tel:${c.phone}`} className="hover:underline">{c.phone}</a> : null}
@@ -404,42 +384,6 @@ function Gallery({ ctx: { c, t } }: LandingSectionProps) {
   );
 }
 
-function Reviews({ ctx }: LandingSectionProps) {
-  const { c, t, p } = ctx;
-  if (c.googleReviews.length === 0) return null;
-  return (
-    <section style={{ background: ctx.sectionBg }} className="py-20 sm:py-24">
-      <Wrap>
-        <Heading t={t} title="What our guests say" />
-        <ul className="mt-12 grid gap-8 md:grid-cols-3">
-          {c.googleReviews.slice(0, 6).map((r) => (
-            <li key={r.id} className="relative px-6 pb-6 pt-12" style={{ background: t.surface, border: `1px solid ${mix(t.accent, "transparent", 30)}` }}>
-              <svg aria-hidden="true" viewBox="0 0 40 32" width="40" height="32" className="absolute left-6 top-4" style={{ color: mix(t.accent, "transparent", 70) }}>
-                <path fill="currentColor" d="M0 32V18C0 8 6 1 16 0l2 4C11 6 9 10 9 16h7v16H0zm22 0V18C22 8 28 1 38 0l2 4c-7 2-9 6-9 12h7v16H22z" />
-              </svg>
-              {r.text ? <p style={{ color: t.textPrimary }} className="text-base italic leading-relaxed">{r.text}</p> : null}
-              <div className="mt-5 flex items-center justify-between gap-3">
-                <div>
-                  <p style={{ color: t.textPrimary }} className="text-sm font-semibold">{r.authorName}</p>
-                  {r.relativePublishDescription ? <p style={{ color: t.textSecondary }} className="text-xs">{r.relativePublishDescription}</p> : null}
-                </div>
-                <Stars rating={r.rating} color={t.accent} />
-              </div>
-            </li>
-          ))}
-        </ul>
-        {c.cta.reviewBtn && c.cta.reviewLink ? (
-          <div className="mt-10 text-center">
-            <button type="button" onClick={p.onReview} className={btnBase} style={{ border: `1px solid ${t.accent}`, color: t.accent }}>
-              Write a review on Google
-            </button>
-          </div>
-        ) : null}
-      </Wrap>
-    </section>
-  );
-}
-
 function Visit({ ctx }: LandingSectionProps) {
   const { c, t, p } = ctx;
   const row = (label: string, body: ReactNode) => (
@@ -594,7 +538,6 @@ export const layout: LayoutDefinition = {
     "popular-items": Popular,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

@@ -29,7 +29,6 @@ export function useUserDetailState({ userId }: UseUserDetailStateProps) {
   const [tenantAnalytics, setTenantAnalytics] = useState<TenantAnalyticsData | null>(null);
   const [range, setRange] = useState<DateRange>('last_7_days');
   const [activeTab, setActiveTab] = useState<UserDetailTabId>('overview');
-  const [feedbackSubTab, setFeedbackSubTab] = useState<'google' | 'faqs'>('google');
   const [loading, setLoading] = useState(true);
   const [loadingAnalytics, setLoadingAnalytics] = useState(false);
   const [error, setError] = useState<string | null>(() =>
@@ -424,8 +423,6 @@ export function useUserDetailState({ userId }: UseUserDetailStateProps) {
     setRange,
     activeTab,
     setActiveTab,
-    feedbackSubTab,
-    setFeedbackSubTab,
     loading,
     loadingAnalytics,
     error,

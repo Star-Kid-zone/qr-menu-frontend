@@ -243,16 +243,6 @@ export interface UserDetailResponse {
     isVisible: boolean;
     sortOrder?: number;
   }>;
-  googleReviews?: Array<{
-    id: string;
-    workspaceId: string;
-    authorName: string;
-    authorPhotoUrl?: string | null;
-    rating: number;
-    text?: string | null;
-    relativePublishDescription?: string | null;
-    publishTime?: string | null;
-  }>;
   socialAccounts?: Array<{
     id: string;
     platform: string;
@@ -263,7 +253,6 @@ export interface UserDetailResponse {
   }>;
   counts: {
     menus: number;
-    reviews: number;
     payments: number;
     staff_members: number;
     analytics_events: number;

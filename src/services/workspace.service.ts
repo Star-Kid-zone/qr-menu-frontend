@@ -2,9 +2,9 @@ import api from './api.service';
 import { workspaceChanged } from './workspaceEvents';
 import type { Currency } from '@/types';
 
-import type { WorkspaceBusinessProfile, WorkspaceReviewConfig, GooglePlaceResult, GoogleReviewRecord, WorkspacePaymentConfig, WorkspaceQrCodeConfig, WorkspaceGalleryItem, WorkspaceOfferItem, WorkspaceFaq, WorkspaceData, WorkspaceListItem, SiteDomain, SiteVersion } from '@/types/admin/workspace/workspace.types';
+import type { WorkspaceBusinessProfile, WorkspaceReviewConfig, GooglePlaceResult, WorkspacePaymentConfig, WorkspaceQrCodeConfig, WorkspaceGalleryItem, WorkspaceOfferItem, WorkspaceFaq, WorkspaceData, WorkspaceListItem, SiteDomain, SiteVersion } from '@/types/admin/workspace/workspace.types';
 
-export type { WorkspaceBusinessProfile, WorkspaceReviewConfig, GooglePlaceResult, GoogleReviewRecord, WorkspacePaymentConfig, WorkspaceQrCodeConfig, WorkspaceGalleryItem, WorkspaceOfferItem, WorkspaceFaq, WorkspaceData, WorkspaceListItem, SiteDomain, SiteVersion };
+export type { WorkspaceBusinessProfile, WorkspaceReviewConfig, GooglePlaceResult, WorkspacePaymentConfig, WorkspaceQrCodeConfig, WorkspaceGalleryItem, WorkspaceOfferItem, WorkspaceFaq, WorkspaceData, WorkspaceListItem, SiteDomain, SiteVersion };
 
 export const workspaceService = {
   listWorkspaces: () => api.get<WorkspaceListItem[]>('/workspace/list'),
@@ -43,12 +43,4 @@ export const workspaceService = {
     api.put<{ message: string, workspace: WorkspaceData }>('/workspace', { publicSlug: slug }),
   searchPlaces: (query: string) =>
     api.get<{ results: GooglePlaceResult[] }>('/workspace/places/search', { params: { query } }),
-  getGoogleReviews: () =>
-    api.get<{ reviews: GoogleReviewRecord[]; googlePlaceId: string | null; lastSyncAt: string | null }>(
-      '/workspace/reviews/google'
-    ),
-  syncGoogleReviews: () =>
-    api.post<{ message: string; reviews: GoogleReviewRecord[] }>('/workspace/reviews/google/sync'),
-  toggleGoogleReviewFeatured: (id: string) =>
-    api.patch<{ message: string, review: GoogleReviewRecord }>(`/workspace/reviews/google/${id}/toggle`),
 };

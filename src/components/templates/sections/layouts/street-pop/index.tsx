@@ -70,18 +70,6 @@ function Scissors() {
   );
 }
 
-function StarRow({ rating, color }: { rating: number; color: string }) {
-  return (
-    <span className="inline-flex gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <svg key={i} viewBox="0 0 24 24" className="size-5" aria-hidden="true" fill={i <= Math.round(rating) ? color : "none"} stroke={color} strokeWidth={2} strokeLinejoin="round">
-          <path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z" />
-        </svg>
-      ))}
-    </span>
-  );
-}
-
 /* ── building blocks ────────────────────────────────────────────────────── */
 function Block({ ctx, children, bg, className = "", id }: { ctx: LandingSectionContext; children: ReactNode; bg?: string; className?: string; id?: string }) {
   return (
@@ -420,39 +408,6 @@ function Gallery({ ctx }: LandingSectionProps) {
   );
 }
 
-function Reviews({ ctx }: LandingSectionProps) {
-  const { c, t, p } = ctx;
-  if (c.googleReviews.length === 0) return null;
-  return (
-    <Block ctx={ctx}>
-      <Title ctx={ctx} sticker="Real talk">Word on the street</Title>
-      <ul className="grid gap-8 md:grid-cols-3">
-        {c.googleReviews.slice(0, 6).map((r, i) => (
-          <li key={r.id} className={i % 2 ? "md:translate-y-6" : ""}>
-            <figure>
-              <blockquote className="relative rounded-2xl border-[3px] p-5" style={{ background: i === 0 ? t.accent : t.surface, borderColor: ink(ctx), boxShadow: hard(ctx, 4) }}>
-                <StarRow rating={r.rating} color={i === 0 ? t.accentText : t.accent} />
-                {r.text ? <p className="mt-3 text-lg font-bold leading-snug" style={{ color: i === 0 ? t.accentText : ink(ctx) }}>{r.text}</p> : null}
-                <svg aria-hidden="true" viewBox="0 0 30 20" className="absolute -bottom-[18px] left-8 h-5 w-8">
-                  <path d="M0 0 L30 0 L6 20 Z" fill={i === 0 ? t.accent : t.surface} stroke={ink(ctx)} strokeWidth="3" strokeLinejoin="round" />
-                  <path d="M2 0 L28 0" stroke={i === 0 ? t.accent : t.surface} strokeWidth="4" />
-                </svg>
-              </blockquote>
-              <figcaption className="mt-6 pl-4 text-sm font-bold" style={{ color: t.textSecondary }}>
-                <span style={{ color: ink(ctx) }}>{r.authorName}</span>
-                {r.relativePublishDescription ? `, ${r.relativePublishDescription}` : ""}
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
-      {c.cta.reviewBtn && c.cta.reviewLink ? (
-        <div className="mt-12"><Chunky ctx={ctx} onClick={p.onReview}>Write a review</Chunky></div>
-      ) : null}
-    </Block>
-  );
-}
-
 function Visit({ ctx }: LandingSectionProps) {
   const { c, t, p } = ctx;
   const box = { borderColor: ink(ctx), boxShadow: hard(ctx, 5), background: t.surface };
@@ -592,7 +547,6 @@ export const layout: LayoutDefinition = {
     "popular-items": Popular,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

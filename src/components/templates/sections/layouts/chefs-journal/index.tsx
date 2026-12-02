@@ -9,7 +9,6 @@ import { Counter } from "@/components/site-system/kit/motion";
 import type { LayoutDefinition, LayoutFrameProps } from "../types";
 import { IntroSection } from "../../landing/intro";
 import { ART_MOTIF_MAP, ART_MOTIFS } from "../../art/motifs";
-import { StarRating } from "@/components/templates/landing/_shared/structures/sections";
 import { getSocialPlatformIcon, getSocialPlatformLabel } from "@/components/templates/core/socialPlatforms";
 
 /**
@@ -407,34 +406,6 @@ function Gallery({ ctx }: LandingSectionProps) {
   );
 }
 
-function Reviews({ ctx }: LandingSectionProps) {
-  const { c, t } = ctx;
-  if (c.googleReviews.length === 0) return null;
-  return (
-    <Chapter ctx={ctx} label="Letters from guests" title="What they wrote">
-      <div className="space-y-14">
-        {c.googleReviews.slice(0, 4).map((r) => (
-          <figure key={r.id} className="relative pl-12">
-            <svg aria-hidden="true" viewBox="0 0 40 32" className="absolute left-0 top-0 h-8 w-10" style={{ color: mix(t.accent, "transparent", 70) }}>
-              <path fill="currentColor" d="M0 32V18C0 8 6 1 16 0l2 4c-6 2-9 6-9 12h7v16H0zm22 0V18c0-10 6-17 16-18l2 4c-6 2-9 6-9 12h7v16H22z" />
-            </svg>
-            {r.text ? (
-              <blockquote className="text-2xl italic leading-snug" style={{ color: t.textPrimary }}>
-                {r.text}
-              </blockquote>
-            ) : null}
-            <figcaption className="mt-4 flex flex-wrap items-center gap-3 text-sm" style={{ color: t.textSecondary }}>
-              <span style={{ color: t.textPrimary }}>{r.authorName}</span>
-              <StarRating rating={r.rating} color={t.accent} />
-              {r.relativePublishDescription ? <span>{r.relativePublishDescription}</span> : null}
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </Chapter>
-  );
-}
-
 function Visit({ ctx }: LandingSectionProps) {
   const { c, t, p } = ctx;
   // Only draw a column when it has something in it, so neither half is ever left empty.
@@ -599,7 +570,6 @@ export const layout: LayoutDefinition = {
     "popular-items": Popular,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

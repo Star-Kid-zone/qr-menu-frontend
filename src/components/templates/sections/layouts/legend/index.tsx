@@ -4,7 +4,6 @@ import Image from "@/components/ui/Image";
 import { useId, useState } from "react";
 import { IntroSection } from "../../landing/intro";
 import { ART_MOTIF_MAP, ART_MOTIFS } from "../../art/motifs";
-import { StarRating } from "@/components/templates/landing/_shared/structures/sections";
 import type { LandingSectionContext, LandingSectionProps } from "../../types";
 import { SITE_CONTENT_SECTIONS } from "../../landing/siteContent";
 import { FooterV2 } from "@/components/site-system/kit/FooterV2";
@@ -376,37 +375,6 @@ function Gallery({ ctx: { c, t }, section }: LandingSectionProps) {
   );
 }
 
-function Reviews({ ctx: { c, t } }: LandingSectionProps) {
-  if (c.googleReviews.length === 0) return null;
-  return (
-    <section style={{ background: mix(t.textPrimary, t.bg, 6) }} className="py-24">
-      <div className={wrap}>
-        <BigTitle t={t}>Said at our tables</BigTitle>
-      </div>
-      <div role="region" aria-label="Reviews, scroll sideways" tabIndex={0} className="mt-12 overflow-x-auto pb-6 focus-visible:outline-2" style={{ outlineColor: t.accent }}>
-        <ul className={`${wrap} flex snap-x gap-6`}>
-          {c.googleReviews.map((r) => (
-            <li key={r.id} style={{ background: t.surface, borderColor: t.border }} className="flex w-80 shrink-0 snap-start flex-col rounded-[2rem] border p-8">
-              <StarRating rating={r.rating} color={t.accent} />
-              {r.text ? (
-                <blockquote style={{ color: t.textPrimary }} className="mt-4 flex-1 text-xl leading-snug">
-                  “{r.text}”
-                </blockquote>
-              ) : null}
-              <p style={{ color: t.textSecondary }} className="mt-6">
-                <span style={{ color: t.textPrimary }} className="font-semibold">
-                  {r.authorName}
-                </span>
-                {r.relativePublishDescription ? `, ${r.relativePublishDescription}` : ""}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 function Visit({ ctx: { c, t, p } }: LandingSectionProps) {
   const hasContact = c.address || c.phone || c.email || c.whatsapp || c.social.length > 0;
   // The left column also holds Pay bill; draw it only when something goes in it.
@@ -559,7 +527,6 @@ export const layout: LayoutDefinition = {
     "popular-items": PopularItems,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

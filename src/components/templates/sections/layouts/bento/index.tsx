@@ -44,18 +44,6 @@ function Glyph({ name, className = "size-5" }: { name: GlyphName; className?: st
   );
 }
 
-function Stars({ rating, color }: { rating: number; color: string }) {
-  return (
-    <span className="inline-flex gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <svg key={i} viewBox="0 0 24 24" className="size-4" aria-hidden="true" fill={i <= Math.round(rating) ? color : "none"} stroke={color} strokeWidth={1.5}>
-          <path d="M12 4l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 16.3 7 19l1.2-5.6L4 9.6l5.6-.6z" />
-        </svg>
-      ))}
-    </span>
-  );
-}
-
 /* ── building blocks ────────────────────────────────────────────────────── */
 function Tile({
   ctx,
@@ -229,7 +217,6 @@ function Hero({ ctx }: LandingSectionProps) {
   const photo = c.bannerUrl || c.gallery[0]?.image_url || img.hero;
   const today = todayHours(ctx);
   const tagline = t.heroTagline || c.slogan;
-  const avg = c.googleReviews.length ? c.googleReviews.reduce((s, r) => s + r.rating, 0) / c.googleReviews.length : 0;
   return (
     <Shell>
       <div className="grid gap-3 md:grid-cols-4 md:grid-rows-[auto_auto]">
@@ -266,13 +253,7 @@ function Hero({ ctx }: LandingSectionProps) {
             <TileLabel ctx={ctx} glyph="clock">Today</TileLabel>
             <p className="text-xl font-semibold" style={{ color: t.textPrimary }}>{today ? today.hours : "See hours below"}</p>
           </Tile>
-          {avg ? (
-            <Tile ctx={ctx}>
-              <TileLabel ctx={ctx} glyph="star">Guests say</TileLabel>
-              <p className="text-xl font-semibold" style={{ color: t.textPrimary }}>{avg.toFixed(1)} / 5</p>
-              <Stars rating={avg} color={t.accent} />
-            </Tile>
-          ) : c.cta.reviewBtn && c.cta.reviewLink ? (
+          {c.cta.reviewBtn && c.cta.reviewLink ? (
             <Tile ctx={ctx}>
               <TileLabel ctx={ctx} glyph="chat">Been here?</TileLabel>
               <button type="button" onClick={p.onReview} className="text-sm font-semibold underline underline-offset-4" style={{ color: t.accent }}>
@@ -445,44 +426,6 @@ function Gallery({ ctx }: LandingSectionProps) {
   );
 }
 
-function Reviews({ ctx }: LandingSectionProps) {
-  const { c, t, p } = ctx;
-  if (c.googleReviews.length === 0) return null;
-  const avg = c.googleReviews.reduce((s, r) => s + r.rating, 0) / c.googleReviews.length;
-  return (
-    <Shell>
-      <SectionTitle ctx={ctx} sub="From Google">What guests say</SectionTitle>
-      <div className="grid gap-3 md:grid-cols-3">
-        <Tile ctx={ctx} tone="accent" className="flex flex-col justify-between">
-          <TileLabel ctx={ctx} glyph="star" onAccent>Average rating</TileLabel>
-          <p className="text-6xl font-semibold tracking-tight">{avg.toFixed(1)}</p>
-          <div className="mt-3"><Stars rating={avg} color={t.accentText} /></div>
-          {c.cta.reviewBtn && c.cta.reviewLink ? (
-            <button type="button" onClick={p.onReview} className="mt-5 self-start rounded-full px-4 py-2 text-sm font-semibold" style={{ background: t.accentText, color: t.accent }}>
-              Write a review
-            </button>
-          ) : null}
-        </Tile>
-        {c.googleReviews.slice(0, 4).map((r) => (
-          <Tile key={r.id} ctx={ctx}>
-            <div className="mb-3 flex items-center gap-3">
-              <span className="grid size-9 place-items-center rounded-full text-sm font-semibold" style={{ background: mix(t.accent, 16), color: t.accent }}>
-                {r.authorName.slice(0, 1)}
-              </span>
-              <div>
-                <p className="text-sm font-semibold" style={{ color: t.textPrimary }}>{r.authorName}</p>
-                {r.relativePublishDescription ? <p className="text-xs">{r.relativePublishDescription}</p> : null}
-              </div>
-            </div>
-            <Stars rating={r.rating} color={t.accent} />
-            {r.text ? <p className="mt-2 text-sm leading-relaxed">{r.text}</p> : null}
-          </Tile>
-        ))}
-      </div>
-    </Shell>
-  );
-}
-
 function Visit({ ctx }: LandingSectionProps) {
   const { c, t, p } = ctx;
   const linkCls = "font-medium underline-offset-4 hover:underline focus-visible:outline-2";
@@ -637,7 +580,6 @@ export const layout: LayoutDefinition = {
     "popular-items": Popular,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

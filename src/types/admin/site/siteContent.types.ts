@@ -57,8 +57,7 @@ export type WebsiteSectionTabId =
   | 'offers'
   | 'gallery'
   | 'content'
-  | 'faqs'
-  | 'reviews';
+  | 'faqs';
 
 export interface WebsiteSectionItem {
   id: string;

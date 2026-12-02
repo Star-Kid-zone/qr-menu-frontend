@@ -28,7 +28,6 @@ export function useSitePreviewData(
     workspaceGallery,
     workspaceOffers,
     workspaceFaqs,
-    workspaceGoogleReviews,
     workspacePayment,
     workspaceReview,
     workspaceMenuItems,
@@ -105,9 +104,6 @@ export function useSitePreviewData(
         .map((o) => ({ id: o.id, title: o.title, description: o.description, offer_value: o.discount, image_url: o.imageUrl })),
       menuItems: workspaceMenuItems as unknown as RawPublicSiteData["menuItems"],
       faqs: workspaceFaqs as RawPublicSiteData["faqs"],
-      googleReviews: workspaceGoogleReviews.filter(
-        (r) => r.isFeatured
-      ) as RawPublicSiteData["googleReviews"],
       currency: workspace?.currency ?? null,
     };
   }, [
@@ -123,7 +119,6 @@ export function useSitePreviewData(
     workspaceGallery,
     workspaceOffers,
     workspaceFaqs,
-    workspaceGoogleReviews,
     workspacePayment,
     workspaceReview,
     workspaceMenuItems,

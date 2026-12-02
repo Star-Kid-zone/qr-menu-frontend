@@ -2,7 +2,7 @@
 
 import Image from "@/components/ui/Image";
 import { useState, type ReactNode } from "react";
-import { PiListBold, PiStarFill, PiXBold } from "react-icons/pi";
+import { PiListBold, PiXBold } from "react-icons/pi";
 import { getSocialPlatformIcon, getSocialPlatformLabel } from "@/components/templates/core/socialPlatforms";
 import { IntroSection } from "../../landing/intro";
 import { ART_MOTIF_MAP, ART_MOTIFS } from "../../art/motifs";
@@ -399,42 +399,6 @@ function Gallery({ ctx }: LandingSectionProps) {
   );
 }
 
-function Reviews({ ctx }: LandingSectionProps) {
-  const { c, t, p } = ctx;
-  if (c.googleReviews.length === 0) return null;
-  return (
-    <Block ctx={ctx} label="Guests">
-      <ul className="grid gap-12 md:grid-cols-3">
-        {c.googleReviews.slice(0, 3).map((r) => (
-          <li key={r.id}>
-            <figure>
-              <span className="inline-flex gap-0.5 text-xs" style={{ color: t.accent }} role="img" aria-label={`${r.rating} out of 5 stars`}>
-                {Array.from({ length: Math.round(r.rating) }, (_, i) => (
-                  <PiStarFill key={i} aria-hidden="true" />
-                ))}
-              </span>
-              {r.text ? (
-                <blockquote className="mt-4 text-lg font-light leading-relaxed" style={{ color: t.textPrimary }}>
-                  {r.text}
-                </blockquote>
-              ) : null}
-              <figcaption className="mt-4 text-sm" style={{ color: t.textSecondary }}>
-                {r.authorName}
-                {r.relativePublishDescription ? `, ${r.relativePublishDescription}` : ""}
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
-      {c.cta.reviewBtn && c.cta.reviewLink ? (
-        <button type="button" onClick={p.onReview} className="mt-12 border-b pb-1 text-sm" style={{ borderColor: t.textPrimary, color: t.textPrimary }}>
-          Write a review
-        </button>
-      ) : null}
-    </Block>
-  );
-}
-
 function Visit({ ctx }: LandingSectionProps) {
   const { c, t, p } = ctx;
   const hasContact = c.address || c.phone || c.email || c.whatsapp || c.social.length > 0;
@@ -605,7 +569,6 @@ export const layout: LayoutDefinition = {
     "popular-items": PopularItems,
     offers: Offers,
     gallery: Gallery,
-    reviews: Reviews,
     visit: Visit,
     faq: Faq,
     divider: Divider,

@@ -12,7 +12,6 @@ export const DEFAULT_TAB = 'workspace';
 
 export const MOVED_TABS: Record<string, string> = {
   businesses: '/admin/settings?tab=business',
-  reviews: '/admin/listreview',
   'public-site': '/admin/qr-menu',
 };
 

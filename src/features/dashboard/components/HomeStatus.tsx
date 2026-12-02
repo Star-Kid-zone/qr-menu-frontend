@@ -62,7 +62,7 @@ export function SetupChecklist({ workspace, menuStats }: { workspace: WorkspaceD
     { label: "Set up bill payment", done: Boolean(workspace.payment?.link || workspace.payment?.qrImage), href: "/admin/settings?tab=payment", allowed: hasPermission("payments") },
     { label: "Add your opening hours", done: Boolean(workspace.business?.businessHours || workspace.business?.availability?.length), href: "/admin/listbusiness", allowed: hasPermission("workspace") },
     { label: "Add photos to your website", done: (workspace.gallery?.length ?? 0) > 0, href: "/admin/settings", allowed: hasPermission("workspace") },
-    { label: "Link your Google reviews", done: Boolean(workspace.review?.googleReviewLink), href: "/admin/addreview", allowed: hasPermission("reviews") },
+    { label: "Link your Google business", done: Boolean(workspace.review?.googleReviewLink), href: "/admin/addreview", allowed: hasPermission("reviews") },
   ].filter((s) => s.allowed);
 
   const remaining = steps.filter((s) => !s.done).length;
